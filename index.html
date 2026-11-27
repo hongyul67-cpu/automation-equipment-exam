@@ -429,6 +429,7 @@
      저장소에 사본을 두지 않습니다 — 화면을 고쳐야 하면 links 저장소에서 고칩니다. -->
 <script src="lesson-board.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
 <script>
 const $=(s,el=document)=>el.querySelector(s);
 const app=$("#app");
@@ -707,7 +708,7 @@ function startCBTpick(){
   const opts=EXAMS.map((e,i)=>`<option value="${i}">${e.title}</option>`).join("");
   const cls=fixMode();
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">CBT 모의고사</span>
     <h3 style="margin:10px 0 6px">회차 선택</h3>
@@ -777,7 +778,7 @@ function renderCBT(){
   const answered=Object.keys(CBT.ans).length;
   app.innerHTML=`
   <div class="row" style="justify-content:space-between;color:#fff;margin-bottom:8px">
-    <button class="back" onclick="quitCBT()">← 나가기</button>
+    <button class="back" onclick="quitCBT()">🏠 처음으로</button>
     <span class="timer" id="timer">⏱ 60:00</span>
   </div>
   <div class="card">
@@ -809,7 +810,7 @@ function renderCBT(){
   updateTimer();
 }
 function cbtGo(d){CBT.i=Math.min(CBT.exam.questions.length-1,Math.max(0,CBT.i+d));renderCBT();}
-function quitCBT(){if(confirm("시험을 종료하고 홈으로 이동할까요? (답안은 저장되지 않습니다)")){clearInterval(CBT.timer);CBT=null;home();}}
+function quitCBT(){if(confirm("시험을 끝내고 처음 화면으로 갈까요? (답안은 저장되지 않습니다)")){clearInterval(CBT.timer);CBT=null;home();}}
 function submitCBT(){
   const un=CBT.exam.questions.length-Object.keys(CBT.ans).length;
   if(un>0&&CBT.left>0&&!confirm(`아직 ${un}문제를 풀지 않았습니다. 제출할까요?`))return;
@@ -826,7 +827,7 @@ function resultCBT(correct,wrongList){
   const e=CBT.exam,total=e.questions.length;const score=Math.round(correct/total*100);
   const pass=score>=60;const color=pass?"var(--ok)":"var(--no)";
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">${e.title} · 결과</span>
     <div class="scorebig" style="color:${color};margin-top:10px">${score}점</div>
@@ -907,7 +908,7 @@ function submitResult(){
 }
 function reviewCBT(){
   const list=CBT._wrong||[];
-  let html=`<button class="back" onclick="home()">← 홈</button><div class="card"><span class="pill">틀린 문제 해설</span>`;
+  let html=`<button class="back" onclick="home()">🏠 처음으로</button><div class="card"><span class="pill">틀린 문제 해설</span>`;
   if(!list.length)html+=`<div class="empty">틀린 문제가 없습니다. 완벽합니다! 🏆</div>`;
   list.forEach(q=>{
     const my=CBT.ans[q.no];
@@ -934,7 +935,7 @@ function studyPick(){
   const subOpts=`<option value="__all">전체 과목</option>`+subs.map(s=>`<option value="${s}">${s}</option>`).join("");
   const exOpts=`<option value="__all">전체 회차</option>`+EXAMS.map((e,i)=>`<option value="${i}">${e.title}</option>`).join("");
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">항목별 학습 · 시험</span>
     <h3 style="margin:10px 0 6px">범위 선택</h3>
@@ -1012,7 +1013,7 @@ function renderQuiz(){
   const picked=QUIZ.ans[QUIZ.i], done=picked!=null, ok=picked===q.answer;
   app.innerHTML=`
   <div class="row" style="justify-content:space-between;color:#fff;margin-bottom:8px">
-    <button class="back" onclick="quitQuiz()">← 나가기</button>
+    <button class="back" onclick="quitQuiz()">🏠 처음으로</button>
     <span class="timer">📝 ${esc(QUIZ.label)} 시험</span>
   </div>
   <div class="card">
@@ -1054,7 +1055,7 @@ function renderQuiz(){
     b.onclick=()=>{QUIZ.i=k;renderQuiz();};omr.appendChild(b);});
 }
 function quizGo(d){QUIZ.i=Math.min(QUIZ.qs.length-1,Math.max(0,QUIZ.i+d));renderQuiz();}
-function quitQuiz(){if(confirm("시험을 종료하고 홈으로 이동할까요? (답안은 저장되지 않습니다)")){QUIZ=null;home();}}
+function quitQuiz(){if(confirm("시험을 끝내고 처음 화면으로 갈까요? (답안은 저장되지 않습니다)")){QUIZ=null;home();}}
 function submitQuiz(){
   const N=QUIZ.qs.length,un=N-Object.keys(QUIZ.ans).length;
   if(un>0&&!confirm(`아직 ${un}문제를 풀지 않았습니다. 제출할까요?`))return;
@@ -1071,7 +1072,7 @@ function resultQuiz(){
   const N=QUIZ._total,correct=QUIZ._correct,score=QUIZ._score;
   const pass=score>=60;const color=pass?"var(--ok)":"var(--no)";
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">${esc(QUIZ.label)} 시험 · 결과</span>
     <div class="scorebig" style="color:${color};margin-top:10px">${score}점</div>
@@ -1117,12 +1118,12 @@ function reviewQuiz(){
 function rankBoard(){
   const me=SYNC.me()||{};
   if(!SYNC.on()){
-    app.innerHTML=`<button class="back" onclick="home()">← 홈</button>
+    app.innerHTML=`<button class="back" onclick="home()">🏠 처음으로</button>
     <div class="card"><span class="pill">🏆 우리 반 랭킹</span>
     <div class="empty">선생님이 만든 <b>공유 링크</b>로 접속했을 때만<br>같은 반 친구들과 순위를 비교할 수 있어요.</div></div>`;return;}
-  if(!me.name){app.innerHTML=`<button class="back" onclick="home()">← 홈</button>
+  if(!me.name){app.innerHTML=`<button class="back" onclick="home()">🏠 처음으로</button>
     <div class="card"><div class="empty">먼저 반·이름을 입력해 주세요.</div></div>`;return;}
-  app.innerHTML=`<button class="back" onclick="home()">← 홈</button>
+  app.innerHTML=`<button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card"><span class="pill">🏆 우리 반 랭킹</span>
   <div class="empty">순위를 불러오는 중… ⏳</div></div>`;
   SYNC.rank(me.cls).then(r=>renderRankBoard(r,me)).catch(()=>renderRankBoard(null,me));
@@ -1132,7 +1133,7 @@ function renderRankBoard(r,me){
   const myIdx=rows.findIndex(x=>String(x.name).trim()===String(me.name).trim());
   const medal=i=>i===0?"🥇":i===1?"🥈":i===2?"🥉":(i+1)+"위";
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <div class="row" style="justify-content:space-between;align-items:center">
       <span class="pill">🏆 ${esc(me.cls||"")}반 랭킹</span>
@@ -1175,10 +1176,10 @@ function figsHtml(subject,title){
 }
 function cardBodyHtml(s,k){return (k.body||[]).map(renderBlock).join("")+figsHtml(s.subject,k.t);}
 function theoryPick(){
-  if(!THEORY.length){app.innerHTML=`<button class="back" onclick="home()">← 홈</button><div class="card"><div class="empty">이론 데이터를 불러오지 못했습니다.</div></div>`;return;}
+  if(!THEORY.length){app.innerHTML=`<button class="back" onclick="home()">🏠 처음으로</button><div class="card"><div class="empty">이론 데이터를 불러오지 못했습니다.</div></div>`;return;}
   const done=LS.getRead();
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">이론 학습</span>
     <h3 style="margin:10px 0 6px">과목 선택</h3>
@@ -1273,7 +1274,7 @@ function toggleBig(){document.body.classList.toggle("board");
   else{const b=$("#bigbtn");if(b)b.textContent=document.body.classList.contains("board")?"📺 큰 화면 끄기":"📺 큰 화면";}}
 function lessonHome(){ if(SYNC.on()&&!SYNC.me())gate(); else home(); }
 function lessonPick(){
-  if(!THEORY.length){app.innerHTML=`<button class="back" onclick="lessonHome()">← 홈</button><div class="card"><div class="empty">이론 데이터를 불러오지 못했습니다.</div></div>`;return;}
+  if(!THEORY.length){app.innerHTML=`<button class="back" onclick="lessonHome()">🏠 처음으로</button><div class="card"><div class="empty">이론 데이터를 불러오지 못했습니다.</div></div>`;return;}
   app.innerHTML=`
   <button class="back" onclick="lessonHome()">← ${SYNC.on()&&!SYNC.me()?"로그인 화면":"홈"}</button>
   <div class="card">
@@ -1501,7 +1502,7 @@ function wrongNote(){
   const w=LS.getWrong();
   const qs=w.map(x=>{const q=findQ(x.k,x.no);return q?{...q,_k:x.k}:null;}).filter(Boolean);
   if(!qs.length){
-    app.innerHTML=`<button class="back" onclick="home()">← 홈</button>
+    app.innerHTML=`<button class="back" onclick="home()">🏠 처음으로</button>
     <div class="card"><span class="pill">오답노트</span>
     <div class="empty">아직 저장된 오답이 없습니다.<br>CBT나 과목별 학습에서 틀린 문제가 자동으로 모입니다. 💪</div></div>`;return;}
   NOTE={qs,i:0,picked:null};renderNote();
@@ -1509,7 +1510,7 @@ function wrongNote(){
 function renderNote(){
   const q=NOTE.qs[NOTE.i],picked=NOTE.picked,done=picked!=null;
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <div class="qhead"><span class="qno">오답 ${NOTE.i+1} / ${NOTE.qs.length}</span><span class="qsubj">${esc(q.subject)} · ${q._k}</span></div>
     <div class="qtext">${fmt(q.q)}</div>

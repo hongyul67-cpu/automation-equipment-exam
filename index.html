@@ -292,6 +292,9 @@
   var mondayOf = function(d){ var x=new Date(d); x.setDate(x.getDate()-((x.getDay()+6)%7)); x.setHours(0,0,0,0); return x; };
   var $$ = function(id){ return document.getElementById(id); };
   var INFO=null;
+  /* 교사용 시험지 PDF(links/print-exam.js) 가 묻는다 — 교사로 열었나, 잠긴 그림 풀기 */
+  window.__peTeacher=function(){ return !!(INFO && INFO.role==='teacher'); };
+  window.__peImg=function(rel){ return CK ? imgUrl(rel) : Promise.resolve(''); };
 
   function say(t,c){ var m=$$('exlockMsg'); if(!m) return;
     m.innerHTML=t; m.style.color = c==='bad' ? '#dc2626' : (c==='ok' ? '#16a34a' : '#64748b'); }
@@ -430,6 +433,8 @@
 <script src="lesson-board.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
+<!-- 교사용 시험지 PDF(문제지·정답표·정답·해설지) — 교사 암호로 열었을 때만 홈에 단추가 보입니다 -->
+<script src="https://hongyul67-cpu.github.io/links/print-exam.js"></script>
 <script>
 const $=(s,el=document)=>el.querySelector(s);
 const app=$("#app");
@@ -437,6 +442,20 @@ let EXAMS=[];
 /* 기출은 bank.enc 에서 풀려 들어온다. 잠금이 풀리기 전에는 비어 있다. */
 window.__setExams=function(a){ EXAMS=(a||[]).slice().sort((x,y)=>(y.year-x.year)||(y.round-x.round)); };
 const NUM=["","①","②","③","④","⑤"];
+/* 교사용 시험지 PDF — 회차를 원본 번호 그대로 문제지·정답표·정답·해설지로 (links/print-exam.js) */
+if(window.PrintExam)PrintExam.attach({
+  tool:'자동화설비기능사 필기', mount:'#pePrint',
+  isTeacher:()=>!!(window.__peTeacher&&window.__peTeacher()),
+  sets:()=>EXAMS.map((e,i)=>{const F=(typeof fmt==='function')?fmt:esc;
+    return {id:'e'+i,title:e.title,group:e.bank?'문제은행':'기출 회차',
+      items:e.questions.map(q=>({q:F(q.q),
+        o:q.choicesImg?q.choices.map(()=>'(그림 참고)'):q.choices.map(F),
+        a:q.answer-1,
+        e:(typeof explHTML==='function')?explHTML(q):F(q.explain),
+        img:q.img}))};}),
+  img:it=>window.__peImg?window.__peImg(it.img):'',
+  css:'.ovl,.und,.stk{white-space:nowrap}.ovl{border-top:1.4px solid #000}.und{border-bottom:1.4px solid #000}.stk{text-decoration:line-through}'
+});
 const LS={
   wrongKey:"autoexam_wrong_v1", statKey:"autoexam_stat_v1",
   getWrong(){try{return JSON.parse(localStorage.getItem(this.wrongKey))||[]}catch(e){return[]}},
@@ -508,7 +527,9 @@ function gate(){
       <button class="btn ghost" style="width:100%" onclick="boardHome()">📽️ 선생님용 수업 슬라이드 <span style="font-weight:400;color:var(--muted)">(이름 입력 없이 바로)</span></button>
       <div style="font-size:12px;color:var(--muted);margin-top:8px">요점 → 발문 → 퀴즈 → 정답을 하나씩 열고, 화면에 바로 판서합니다. 이론 설명도 이 안에 들어 있어요.</div>
     </div>
+    <div id="pePrint"></div>
   </div>`;
+  if(window.PrintExam)PrintExam.refresh();   // 교사로 열었으면 이름 넣기 전에도 「시험지 PDF」
   const me=SYNC.me();if(me){$("#inCls").value=me.cls||"";$("#inName").value=me.name||"";}
   setTimeout(()=>{const el=$("#inName");if(el)el.focus();},50);
 }
@@ -586,7 +607,9 @@ function home(){
       <div class="chip">누적 정답률 <b>${acc}%</b> (${st.correct}/${st.solved})</div>
       <div class="chip">오답 <b>${wrong}</b>문제</div>
     </div>
+    <div id="pePrint"></div>
   </div>`;
+  if(window.PrintExam)PrintExam.refresh();
 }
 
 /* ---------------- 수업 슬라이드 ----------------

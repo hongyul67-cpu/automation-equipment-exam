@@ -435,6 +435,7 @@
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
 <!-- 교사용 시험지 PDF(문제지·정답표·정답·해설지) — 교사 암호로 열었을 때만 홈에 단추가 보입니다 -->
 <script src="https://hongyul67-cpu.github.io/links/print-exam.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/cbt-exam.js"></script>
 <script>
 const $=(s,el=document)=>el.querySelector(s);
 const app=$("#app");
@@ -791,6 +792,22 @@ function mixExam(e,idx){const rnd=mixRnd(idx);
 function startCBT(idx,mix){
   const e=mix?mixExam(EXAMS[idx],idx):EXAMS[idx];
   CBT={exam:e,idx:idx,mix:!!mix,i:0,ans:{},submitted:false,left:60*60,timer:null};
+  /* 실전 시험·결과 화면은 공용 cbt-exam.js (11개 CBT 도구가 같은 모양). 못 불러오면 예전 화면 */
+  if(window.CBTExam){
+    CBTExam.start({tool:'자동화설비기능사 필기', title:e.title,
+      items:e.questions.map(q=>({q:fmt(q.q), o:q.choicesImg?q.choices.map(()=>''):q.choices.map(fmt),
+        a:q.answer-1, e:fmt(q.explain)+xfigs(q,true), img:q.img, choicesImg:!!q.choicesImg, subject:q.subject, no:q.no})),
+      minutes:60, pass:{score:60},
+      img:it=>window.__peImg?window.__peImg(it.img):it.img,
+      css:'.ovl,.und,.stk{white-space:nowrap}.ovl{border-top:1.4px solid #000}.und{border-bottom:1.4px solid #000}.stk{text-decoration:line-through}',
+      retryText:'다시 풀기', onRetry:()=>startCBT(CBT.idx,CBT.mix), onExit:()=>{CBT=null;home();},
+      onFinish:r=>{
+        e.questions.forEach((q,i)=>{if(r.answers[i]!=null)CBT.ans[q.no]=r.answers[i]+1;});
+        CBT.left=Math.max(0,60*60-r.sec);
+        return {html:gradeCBT()};
+      }});
+    return;
+  }
   CBT.timer=setInterval(()=>{CBT.left--;if(CBT.left<=0){clearInterval(CBT.timer);submitCBT()}else updateTimer();},1000);
   renderCBT();
 }
@@ -837,14 +854,21 @@ function quitCBT(){if(confirm("시험을 끝내고 처음 화면으로 갈까요
 function submitCBT(){
   const un=CBT.exam.questions.length-Object.keys(CBT.ans).length;
   if(un>0&&CBT.left>0&&!confirm(`아직 ${un}문제를 풀지 않았습니다. 제출할까요?`))return;
-  clearInterval(CBT.timer);CBT.submitted=true;
+  clearInterval(CBT.timer);
+  gradeCBT();resultCBT(CBT._correct,CBT._wrong);
+}
+/* 채점·기록(통계·오답노트·계급·결과 저장). 공용 시험 화면에서는 결과 화면 「도구 칸」에 넣을 HTML 을 돌려준다 */
+function gradeCBT(){
+  CBT.submitted=true;
   const e=CBT.exam,k=examKey(e);let correct=0;const wrongList=[];
   e.questions.forEach(q=>{const a=CBT.ans[q.no];const ok=a===q.answer;if(ok)correct++;else{wrongList.push(q);LS.addWrong(k,q.no);}});
   const st=LS.getStat();st.solved+=e.questions.length;st.correct+=correct;st.exams+=1;LS.setStat(st);
   const total=e.questions.length,score=Math.round(correct/total*100);
   SYNC.result(e.title,score,correct,total);SYNC.save();
   CBT._rp=awardRP(score,"CBT 모의고사");
-  resultCBT(correct,wrongList);
+  CBT._score=score;CBT._correct=correct;CBT._total=total;CBT._dur=60*60-CBT.left;CBT._wrong=wrongList;
+  return `${rpBox(CBT._rp)}
+    <button class="btn" style="width:100%;margin-top:14px;background:#16a34a;color:#fff" onclick="submitResult()">📤 선생님께 결과 제출</button>`;
 }
 function resultCBT(correct,wrongList){
   const e=CBT.exam,total=e.questions.length;const score=Math.round(correct/total*100);

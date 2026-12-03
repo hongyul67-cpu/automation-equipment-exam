@@ -797,7 +797,7 @@ function startCBT(idx,mix){
     CBTExam.start({tool:'자동화설비기능사 필기', title:e.title,
       items:e.questions.map(q=>({q:fmt(q.q), o:q.choicesImg?q.choices.map(()=>''):q.choices.map(fmt),
         a:q.answer-1, e:fmt(q.explain)+xfigs(q,true), img:q.img, choicesImg:!!q.choicesImg, subject:q.subject, no:q.no})),
-      minutes:60, pass:{score:60},
+      minutes:60, pass:{score:60}, calc:true,
       img:it=>window.__peImg?window.__peImg(it.img):it.img,
       css:'.ovl,.und,.stk{white-space:nowrap}.ovl{border-top:1.4px solid #000}.und{border-bottom:1.4px solid #000}.stk{text-decoration:line-through}',
       retryText:'다시 풀기', onRetry:()=>startCBT(CBT.idx,CBT.mix), onExit:()=>{CBT=null;home();},

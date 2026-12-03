@@ -10,6 +10,7 @@
 #
 # 무엇을 잠그고 무엇을 여는가:
 #   잠근다 — 기출 회차 문항(data/20NN-N.js)과 문제 그림(images/*)  = 외부 저작물
+#            + 옛 생산자동화기능사 필기(data/prod-20NN-N.js, 2003~2008 8회, 참고 묶음)
 #   연다   — 이론·개념(data/theory-*.js)                          = 직접 만든 것
 #   그래서 코드 없이도 이론 공부는 되고, 기출만 코드가 필요하다.
 #
@@ -34,7 +35,7 @@ DATA = os.path.join(HERE, "data")
 IMG = os.path.join(HERE, "images")
 ENC = os.path.join(HERE, "enc")
 ITER = 200_000
-ROUND_RE = re.compile(r"^\d{4}-\d+\.js$")       # 기출 회차 파일만
+ROUND_RE = re.compile(r"^(prod-)?\d{4}-\d+\.js$")  # 기출 회차 파일만 (prod- = 옛 생산자동화기능사 참고 묶음)
 
 
 def round_files():

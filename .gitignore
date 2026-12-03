@@ -21,6 +21,8 @@ data/2024-1.js
 data/2024-3.js
 data/2025-1.js
 data/2025-3.js
+# 옛 생산자동화기능사 필기(2003~2009, 참고 묶음)
+data/prod-*.js
 
 # 기출 문제 그림
 images/

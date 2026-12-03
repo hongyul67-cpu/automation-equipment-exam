@@ -1097,7 +1097,18 @@ function studyRun(qs,label,back){
     onChange:st=>{st.answers.forEach((a,i)=>{if(a==null||done[i])return;done[i]=1;studyRecord(qs[i],a+1===qs[i].answer);});},
     retryText:'처음부터 다시', onRetry:()=>studyRun(qs,label,back),
     onExit:()=>{(typeof back==="function"?back:home)();},
-    onFinish:r=>({html:`<b>학습 끝</b> — ${r.total}문항 중 <b>${r.correct}</b>개 맞힘. 틀린 문제는 <b>🔖 오답노트</b>에 저장됐어요.`})});
+    onFinish:r=>({html:`<b>학습 끝</b> — ${r.total}문항 중 <b>${r.correct}</b>개 맞힘. 틀린 문제는 <b>🔖 오답노트</b>에 저장됐어요.`+
+        `<button class="btn" id="stSend" style="width:100%;margin-top:12px;background:#16a34a;color:#fff">📤 선생님께 결과 제출</button>`,
+      after:el=>{const b=el.querySelector('#stSend');if(b)b.onclick=()=>submitStudy(r,qs,label);}})});
+}
+/* 학습(바로 채점) 결과 제출 — CBT 회차 전체가 아니어도(과목별·출제기준 항목·500제 등) 낼 수 있게(12-03 사용자 요청) */
+function submitStudy(r,qs,label){
+  const wrong=[];
+  qs.forEach((q,i)=>{const a=r.answers[i];if(a!=null&&a+1===q.answer)return;wrong.push(rcWrongOf(q,a==null?null:a+1));});
+  sendResult(BASE_TOOL, "자동화설비 필기 — "+label+" (학습)", {
+    score:r.score, correct:r.correct, total:r.total, wrong, durationSec:r.sec, detail:rankDetail(),
+    extra:[label+" 바로 채점 학습"]
+  });
 }
 function studyRecord(q,ok){
   const st=LS.getStat();st.solved++;if(ok)st.correct++;LS.setStat(st);

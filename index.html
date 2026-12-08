@@ -1402,6 +1402,14 @@ function theoryPick(){
     </div>
   </div>`;
 }
+/* 더 깊이 → 시퀀스 마스터 (2026-12-08) — 시퀀스(유접점 릴레이) 본편은 sequence-master 로.
+   이론 내용은 그대로 두고 「시퀀스 제어와 접점」 단원 앞에 안내 한 줄만. ?rc= 는 물고 간다. */
+function seqMasterNote(){
+  const m=location.search.match(/[?&]rc=[^&]*/);
+  const url="https://hongyul67-cpu.github.io/sequence-master/"+(m?"?"+m[0].slice(1):"");
+  return `<p class="seqm-note" style="margin:0 0 8px;padding:8px 12px;border-radius:10px;background:#fff7e0;border:1px solid #f0c95a;color:#5a4300;font-size:14px;line-height:1.5">`+
+    `🔌 시퀀스를 처음부터 깊게 — <a href="${url}" target="_blank" rel="noopener" style="color:#8a5a00;font-weight:700">「시퀀스 마스터」</a>(회로를 직접 눌러 보는 시뮬레이터)</p>`;
+}
 function theorySubject(si){
   const s=THEORY[si],done=LS.getRead();
   app.innerHTML=`
@@ -1410,7 +1418,7 @@ function theorySubject(si){
     <span class="pill">${s.icon} ${esc(s.subject)}</span>
     <h3 style="margin:10px 0 12px">단원 선택</h3>
     ${s.chapters.map((c,ci)=>`
-      <div style="margin-bottom:14px">
+      <div style="margin-bottom:14px">${/시퀀스/.test(c.title)?seqMasterNote():""}
         <b style="font-size:14.5px;color:var(--brand)">${esc(c.title)}</b>
         <div class="tlist" style="margin-top:6px">
         ${c.cards.map((k,ki)=>`<div class="titem sm" onclick="theoryCard(${si},${ci},${ki})">

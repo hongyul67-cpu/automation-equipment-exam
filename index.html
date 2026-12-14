@@ -1939,9 +1939,15 @@ function masterNote(){const q=NOTE.qs[NOTE.i];LS.removeWrong(q._k,q.no);SYNC.sav
   if(NOTE.i>=NOTE.qs.length)NOTE.i=NOTE.qs.length-1;NOTE.picked=null;renderNote();}
 
 /* boot — 잠금이 풀리거나 "코드 없이 보기" 를 누르면 불린다 */
+let classLinkOpened=false;
 window.__bootExam=function(){
   if(SYNC.on()&&!SYNC.me()){gate();}
   else home();
+  const linked = new URLSearchParams(location.search);
+  if (!classLinkOpened && (linked.has('bp-slide') || linked.has('bp-sheet'))) {
+    classLinkOpened=true;
+    boardHome();
+  }
   if(window.__paintImgs) window.__paintImgs();
 };
 </script>

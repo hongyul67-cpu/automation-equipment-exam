@@ -831,14 +831,17 @@ function theoryToSlides(){
           var t = card.t + (groups.length > 1 ? ' — ' + (g.h || ('' + (gi+1))) : (g.h ? ' — ' + g.h : ''));
           var pts = BFIX[t] ? BFIX[t].slice() : blankSlide((g.ul || []).slice(0, 5), card.q, t);
           if(!pts.length) return;
+          var titleText = document.createElement('span');
+          titleText.innerHTML = t;
           var sl = {
             u: (sub.icon || '📖') + ' 이론 · ' + (sub.subject || ''),
-            t: t,
+            t: titleText.textContent,
             pts: pts
           };
           if(pics[pi]){ sl.svg = pics[pi].svg; sl.cap = pics[pi].cap; pi++; }
           /* 손으로 정한 장은 그림 글자가 답과 조금 달라도(「축의 최대」) 답을 보이므로 늘 가린다 */
           if(BFIX[t] && sl.svg) sl.svg = '<div class="gi-vw"><div class="gi-veil">' + sl.svg + '</div></div>';
+          sl.materials=classMaterials(sl);
           out.push(bVeil(sl));
         });
       });
@@ -846,9 +849,44 @@ function theoryToSlides(){
   });
   return out;
 }
+  // 원래 설명 장의 그림·발문은 전자칠판의 '이 장의 활동지'가 가져온다.
+  const materials={
+  "기계제도": [
+    "도면의 기준선과 기호를 한 쌍으로 짚고 뜻을 설명한다.",
+    "다른 부품 도면에서 지시선 읽기",
+    "https://hongyul67-cpu.github.io/automation-practical-exam/evidence.html?part=1#slides"
+  ],
+  "기계가공": [
+    "어떤 면이나 값을 검사하는지 밝히고 공구·측정기의 눈금과 단위를 확인한다."
+  ],
+  "기계요소": [
+    "동력을 전하는 부품과 위치를 고정하는 부품을 나누어 찾는다."
+  ],
+  "작업안전": [
+    "위험을 만드는 동작과 이를 막는 작업 순서를 짝에게 설명한다."
+  ],
+  "전기": [
+    "입력·제어·출력을 구분하고 주어진 조건에서 신호가 이어지는 곳을 찾는다.",
+    "접점 상태와 입력 램프 확인",
+    "https://hongyul67-cpu.github.io/sequence-plc-master/start-condition.html?part=3#slides"
+  ],
+  "PLC": [
+    "입력 변화를 읽은 뒤 제어기가 어느 출력을 바꿀지 차례로 말한다.",
+    "가상 공정에서 전환 조건 읽기",
+    "https://hongyul67-cpu.github.io/automation-plc-exam/transition-sheet.html?part=3#slides"
+  ]
+};
+  function classMaterials(slide) {
+    const row=materials[Object.keys(materials).find(name=>slide.u.includes(name))];
+    if (!row) return [];
+    const out=[{label:'단원 보충',note:row[0]}];
+    if (row[1]) out.push({label:'다음 적용 · '+row[1],url:new URL(row[2],location.href).href});
+    return out;
+  }
 function boardDeck(list){
   return list.map(s=>{
     const o=Object.assign({},s);
+    o.materials=classMaterials(o);
     bVeil(o);
     if(!s.go) return o;
     o.anse=(o.anse||"")

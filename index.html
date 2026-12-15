@@ -237,7 +237,7 @@
   .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
 </style>
 </head>
-<body data-build="13587bb6">
+<body data-build="55f7473b">
 <div class="wrap">
   <header class="top">
     <div class="logo">⚙️</div>
@@ -1025,10 +1025,10 @@ function homeNew(){
     if(nP){   // 옛 생산자동화기능사 — 따로 접어 두는 참고 묶음
       const pg=`2003~2009년 · ${nP}회`;
       const pitems=EG.p.slice().sort((a,b)=>b.e.year-a.e.year||a.e.round-b.e.round).map(({e,i})=>{const k=examKey(e),n=e.questions.length;
-        return {id:"round:"+k,group:pg,kind:"exam",title:`${e.year}년 제${e.round}회`,meta:`옛 생산자동화 ${n}문항 · 60분`+(e.selfKey?" · ⚠️ 정답표 없음(직접 풀이)":""),
+        return {id:"round:"+k,group:pg,kind:"exam",title:`${e.year}년 제${e.round}회`,meta:`옛 생산자동화 ${n}문항 · 60분`+(e.selfKey?" · ⚠️ 답안 불일치 · 직접 풀이":""),
           actions:[{id:"prac:"+k,text:"학습",onClick:()=>roundPractice(i)},{id:"exam:"+k,text:"실전 ▶",primary:true,onClick:()=>startCBT(i,MIX)}]};});
       secs.push({id:"rounds-prod",type:"list",title:"📦 옛 생산자동화기능사(참고)",
-        desc:"자동화설비기능사 전에 있던 <b>생산자동화기능사</b> 필기 기출(2003~2009)입니다. 옛 출제기준이라 지금 시험과 다른 내용(CAD 장치·옛 NC 등)도 섞여 있어요 — <b>더 풀어 보고 싶을 때 참고</b>로 쓰세요. 위 「기출 회차」 수에는 넣지 않았습니다. <b>2009년 제4회</b>는 받은 정답표가 문제지와 맞지 않아 정답을 직접 풀어 정했어요.",
+        desc:"자동화설비기능사 전에 있던 <b>생산자동화기능사</b> 필기 기출(2003~2009)입니다. 옛 출제기준이라 지금 시험과 다른 내용(CAD 장치·옛 NC 등)도 섞여 있어요 — <b>더 풀어 보고 싶을 때 참고</b>로 쓰세요. 위 「기출 회차」 수에는 넣지 않았습니다. <b>2009년 제4회</b>는 받은 정답표가 문제지와 맞지 않아 문제를 직접 풀어 답을 정했습니다. [수업용 보완]이나 [도면 보완]이 붙은 문제는 조건·보기 또는 그림을 다듬었습니다.",
         groupFold:true,groupMeta:{[pg]:nPQ+"문항"},items:pitems});
     }
   }

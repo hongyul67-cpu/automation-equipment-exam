@@ -213,7 +213,7 @@ f(`<svg viewBox="0 0 520 152" xmlns="http://www.w3.org/2000/svg" style="${S}">
 <rect x="84" y="40" width="26" height="8" fill="#94a3b8"/>
 <line x1="84" y1="44" x2="76" y2="44" stroke="#dc2626" stroke-width="2"/>
 <text x="96" y="34" stroke="none" font-size="9.5" fill="#dc2626">3mm 이내</text>
-<text x="0" y="104" stroke="none" font-size="11">작업 전 <tspan font-weight="700">3분</tspan> · 교체 후 <tspan font-weight="700">1분</tspan> 시운전</text>
+<text x="0" y="104" stroke="none" font-size="10">작업 전 <tspan font-weight="700">1분 이상</tspan> · 교체 후 <tspan font-weight="700">3분 이상</tspan> 시험운전</text>
 <text x="0" y="120" stroke="none" font-size="11" fill="#dc2626">숫돌 <tspan font-weight="700">측면 사용 금지</tspan> · 정면에 서지 않기</text></g>
 <line x1="270" y1="8" x2="270" y2="132" stroke-dasharray="5 4" stroke-width="1"/>
 <text x="292" y="16" fill="#2563eb" stroke="none" font-weight="700" font-size="12">용접 유해광선</text>
@@ -225,7 +225,7 @@ f(`<svg viewBox="0 0 520 152" xmlns="http://www.w3.org/2000/svg" style="${S}">
 <text x="46" y="68" stroke="none" font-size="11">가시광선 → 반사광 눈 상해</text>
 <text x="0" y="94" stroke="none" font-size="11">차광 보안면 착용 · 우천 시 옥외작업 금지</text>
 <text x="0" y="112" stroke="none" font-size="11">가스 용기는 <tspan font-weight="700">세워서</tspan> 보관, <tspan font-weight="700">40℃ 이하</tspan></text></g>
-</g></svg>`,"연삭은 3분·1분 시운전, 용접은 적외선→백내장 자외선→전광성 안염")],
+</g></svg>`,"연삭은 작업 시작 전 1분 이상·교체 후 3분 이상 시험운전, 용접은 적외선→백내장 자외선→전광성 안염")],
 
 "전기·제어|공압과 유압의 비교":[
 f(`<svg viewBox="0 0 520 145" xmlns="http://www.w3.org/2000/svg" style="${S}">
